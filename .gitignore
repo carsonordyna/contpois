@@ -1,2 +1,12 @@
+# macOS files
+.DS_Store
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# R package build and check artifacts
 *.tar.gz
 *.Rcheck/
