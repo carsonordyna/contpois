@@ -1,0 +1,101 @@
+
+R version 4.6.1 (2026-06-24) -- "Happy Hop"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin23
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> pkgname <- "contpois"
+> source(file.path(R.home("share"), "R", "examples-header.R"))
+> options(warn = 1)
+> library('contpois')
+> 
+> base::assign(".oldSearch", base::search(), pos = 'CheckExEnv')
+> base::assign(".old_wd", base::getwd(), pos = 'CheckExEnv')
+> cleanEx()
+> nameEx("contpois")
+> ### * contpois
+> 
+> flush(stderr()); flush(stdout())
+> 
+> ### Name: contpois
+> ### Title: The Continuous Poisson Distribution
+> ### Aliases: contpois dcpois pcpois qcpois rcpois
+> ### Keywords: distribution
+> 
+> ### ** Examples
+> 
+> # Density and distribution function
+> dcpois(3, lambda = 4)
+[1] 0.1782474
+> pcpois(3, lambda = 4)
+[1] 0.2381033
+> 
+> # Upper-tail probability and log density
+> pcpois(3, lambda = 4, lower.tail = FALSE)
+[1] 0.7618967
+> dcpois(3, lambda = 4, log = TRUE)
+[1] -1.724583
+> 
+> # Quantiles and inverse-CDF identity
+> p <- c(0.025, 0.5, 0.975)
+> q <- qcpois(p, lambda = 4)
+> pcpois(q, lambda = 4)
+[1] 0.025 0.500 0.975
+> 
+> # Generate random observations
+> set.seed(123)
+> rcpois(10, lambda = 4)
+ [1] 3.268121 6.024492 3.879711 6.922461 7.813240 1.493689 4.469405 7.039297
+ [9] 4.588236 4.113728
+> 
+> # Relationship to the ordinary Poisson distribution
+> k <- 0:10
+> cbind(continuous = pcpois(k + 1, 4) - pcpois(k, 4),
++       discrete = dpois(k, 4))
+       continuous    discrete
+ [1,] 0.018315639 0.018315639
+ [2,] 0.073262556 0.073262556
+ [3,] 0.146525111 0.146525111
+ [4,] 0.195366815 0.195366815
+ [5,] 0.195366815 0.195366815
+ [6,] 0.156293452 0.156293452
+ [7,] 0.104195635 0.104195635
+ [8,] 0.059540363 0.059540363
+ [9,] 0.029770181 0.029770181
+[10,] 0.013231192 0.013231192
+[11,] 0.005292477 0.005292477
+> 
+> # Plot the density
+> curve(dcpois(x, lambda = 4), from = 0, to = 15,
++       xlab = "x", ylab = "Density")
+> 
+> 
+> 
+> ### * <FOOTER>
+> ###
+> cleanEx()
+> options(digits = 7L)
+> base::cat("Time elapsed: ", proc.time() - base::get("ptime", pos = 'CheckExEnv'),"\n")
+Time elapsed:  0.028 0.003 0.031 0 0 
+> grDevices::dev.off()
+null device 
+          1 
+> ###
+> ### Local variables: ***
+> ### mode: outline-minor ***
+> ### outline-regexp: "\\(> \\)?### [*]+" ***
+> ### End: ***
+> quit('no')
