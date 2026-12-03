@@ -12,3 +12,5 @@ Description: Provides density, cumulative distribution, quantile, and random
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports: stats
+Suggests: cNBP
+Remotes: mohemeng/cNBP

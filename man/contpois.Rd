@@ -109,6 +109,12 @@ range may be returned as zero or infinity.
 Ilienko, A. (2013).
 Continuous counterparts of Poisson and binomial distributions and their
 properties.
+
+Ohemeng, M. A. and Kozubowski, T. J.
+A triptych on three continuous analogs of the Poisson,
+binomial, and negative binomial distributions.
+
+\url{https://github.com/mohemeng/cNBP}
 }
 \seealso{
 \code{\link[stats]{Poisson}} for the ordinary Poisson distribution;

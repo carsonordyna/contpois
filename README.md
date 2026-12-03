@@ -121,6 +121,24 @@ The package uses the following numerical methods:
 The implementation uses standard R functionality and requires no
 compiled code or third-party runtime dependencies.
 
+## Comparison with Existing Implementations
+
+The continuous Poisson distribution is also implemented in the [cNBP](https://github.com/mohemeng/cNBP) R package developed by Ohemeng and Kozubowski.
+
+While both packages implement the same continuous Poisson distribution, `contpois` emphasizes:
+
+- Compatibility with R's canonical probability distribution function interfaces.
+- One-dimensional rather than two-dimensional numerical integration for density evaluation.
+- Adaptive, log-scale root-finding for quantile computation.
+- Support for logarithmic densities and probabilities.
+- Upper- and lower-tail probability and quantile calculations.
+- Vectorized parameters and argument recycling.
+- Explicit handling of boundary cases and invalid inputs.
+- No third-party runtime dependencies.
+- Comprehensive automated testing and numerical validation.
+
+The repository includes comparative numerical validation against mathematical reference values to evaluate the accuracy and reliability of both implementations. Computational efficiency is investigated separately through benchmarking.
+
 ## Testing and Validation
 
 The package includes automated tests and numerical validation covering:
